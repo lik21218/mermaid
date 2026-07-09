@@ -1,0 +1,228 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #022645;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.music-btn {
+  position: absolute;
+  top: 22px;
+  left: 120px; /* Чтобы не перекрывала Label */
+  padding: 5px 10px;
+  background: #2d9dff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 12px;
+  z-index: 100;
+}
+
+.music-btn:hover {
+  background: #1a7ecf;
+}
+
+
+/* Видео фон */
+#bg-video {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  transform: translateX(-50%) translateY(-50%);
+  z-index: -1;
+  object-fit: cover;
+}
+
+.card {
+  background: #e5fc62;
+  border-radius: 24px;
+  width: 1080px;
+  height: 720px;
+  position: relative;
+  padding: 28px 32px 24px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+  border: 6px solid #2d9dff;
+}
+
+.frame-label {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: #8a8278;
+  text-transform: uppercase;
+  position: absolute;
+  top: 22px;
+  left: 32px;
+}
+
+.counter {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.10em;
+  color: #8a8278;
+  text-transform: uppercase;
+  position: absolute;
+  top: 22px;
+  right: 32px;
+}
+
+/* STAGE */
+.stage {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1000px;
+  margin-top: 14px;
+}
+
+.slides-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.slide {
+  position: absolute;
+  width: 770px;
+  height: 500px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+  top: 50%;
+  left: 50%;
+  transform-origin: center center;
+  transition: all 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  will-change: transform, opacity;
+  border: 2px solid rgb(221, 220, 217);
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+/* caption area */
+.captions {
+  height: 36px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 4px;
+}
+
+.caption-item {
+  text-align: center;
+  transition: opacity 0.4s ease;
+  opacity: 0;
+  min-width: 100px;
+}
+
+.caption-item.visible {
+  opacity: 1;
+}
+
+.caption-title {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: #4a4540;
+  text-transform: none;
+  line-height: 1.3;
+  font-style: italic;
+}
+
+.caption-sub {
+  font-size: 7.5px;
+  color: #9a9288;
+  letter-spacing: 0.05em;
+  margin-top: 2px;
+}
+
+/* CONTROLS */
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.arrow {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid #b8b0a4;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.arrow:hover {
+  background: #4a4540;
+  border-color: #4a4540;
+  color: #e8e2d8;
+  transform: scale(1.08);
+}
+
+.arrow svg {
+  width: 12px;
+  height: 12px;
+}
+
+.dots {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c0b8b0;
+  cursor: pointer;
+  transition: all 0.3s;
+  border: none;
+  padding: 0;
+}
+
+.dot.active {
+  background: #4a4540;
+  width: 18px;
+  border-radius: 3px;
+}
+
+.dot:hover:not(.active) {
+  background: #8a8278;
+}
